@@ -47,7 +47,7 @@ struct custom_hash{
         return splitmix64(x+FIXED_RANDOM);
     }
 };
-std::unordered_map<char,int,custom_hash> mp; //改为存坐标就把前面的 int改为 pair<int,int> 
+std::unordered_map<char,int,custom_hash> mp; //
 struct Tree //树状数组 
 {
 	int n;
@@ -415,6 +415,16 @@ for(int i=0;i<n;i++)
 
 }
 
+// 左边界：单调递增栈，弹出 ≥ p[i] 的
+vector<int> L(n, -1), R(n, n);
+stack<int> st;
+for (int i = 0; i < n; i++) {
+    while (!st.empty() && p[st.top()] > p[i]) st.pop();
+    L[i] = st.empty() ? -1 : st.top();
+    st.push(i);
+}
+// 右边同理，从右往左扫
+
 //----------------------------------------------------
 void often()
 {
@@ -481,10 +491,24 @@ signed main()
 }
 /*
 1.前缀和  
--在讨论子句段的 XOR 时，通常可以考虑前缀 XOR;
+-在讨论子句段的 XOR 时，可以可以前缀 XOR;
 -[l,r]的前缀和为pre[r]-pre[l-1]; 
-
+//factor(); //预处理找每个数的全部质因数-300
+//init(1000005);-208
 2.双指针匹配时要在匹配成功后移动指针 
-3. 
-
+3. 下界思维
+4.按最小值分组
+5.单调栈触发条件
+6.交替取数博弈（数量比较）
+7.二分答案（单调判定函数）
+8.树上交替符号 DP（dp[v][2]）
+9.暴力 "枚举所有可能的中间值" ≠ "枚举数组里出现的值"
+10.并查集
+11.双指针
+12.模拟按步考虑/换角度
+13.组合数学
+14.值域小就mask状态 DP -2294D
+15.数论-预处理质数范围要足够大 -2104D
+16.位运算
+-OR 和 / AND 和 最大化 --> OR ≤ a+b（上界）+取等要 a&b=0 --> 构造互补配对（和为 2^m−1）//引理 x+y=(x & y)+(x ∣ y)
 */
